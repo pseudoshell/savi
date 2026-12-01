@@ -18,33 +18,24 @@ export default function HeroSection() {
           priority
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/20 to-black/75" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/50" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-between px-4 sm:px-8 lg:px-12 pb-10 sm:pb-14 pt-32 sm:pt-40">
-        <div>
-          <h1 className="text-[clamp(3rem,9vw,8rem)] font-medium tracking-[-0.055em] leading-[0.95] max-w-[14ch]">
-            Pure water,
-            <br />
-            every day.
-          </h1>
-          <p className="mt-7 text-sm leading-relaxed text-white/70 max-w-[38ch]">
-            Mineral-balanced packaged drinking water, bottled fresh in Vijayapura
-            and delivered across the city.
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-4 sm:px-8 lg:px-12 pb-12 sm:pb-16 pt-28">
+        <h1 className="display text-[clamp(3.4rem,12vw,10rem)] max-w-[15ch]">
+          Pure water,
+          <br />
+          every day.
+        </h1>
+        <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-6">
           <a
             href="#range"
-            className="h-12 px-6 inline-flex items-center gap-2.5 self-start rounded-full bg-white text-[#0A0A0A] text-sm font-medium hover:bg-white/85 active:scale-[0.97] transition-all"
+            className="h-12 px-6 inline-flex items-center gap-2.5 rounded-full bg-white text-[#0A0A0A] text-sm font-medium hover:bg-white/85 active:scale-[0.97] transition-all"
           >
             Explore range
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
-          <p className="font-mono text-xs text-white/60 tabular-nums">
-            7.4 pH · 85 mg/L TDS
-          </p>
+          <p className="label text-white/60">7.4 pH · 85 mg/L TDS</p>
         </div>
       </div>
     </section>
