@@ -7,7 +7,7 @@ const FACTS = [
 
 export default function StatsSection() {
   return (
-    <section className="bg-[#f4f3ef] py-16 sm:py-24">
+    <section className="bg-white py-16 sm:py-24 border-t border-black/[0.08]">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         <p className="display text-[clamp(2rem,5vw,4.5rem)] max-w-[24ch]">
           Two decades of getting water right.

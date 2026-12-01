@@ -1,15 +1,57 @@
+import { BRAND_IMAGES } from '@/lib/savi-catalog';
+import SafeImage from './SafeImage';
+
+const MOMENTS = [
+  {
+    image: BRAND_IMAGES.pureStory,
+    alt: 'Pure. On top. Savi bottle surrounded by water splashes',
+    caption: 'Sweet in Kannada. Light on the palate.',
+  },
+  {
+    image: BRAND_IMAGES.deccanStory,
+    alt: 'Pure. Anywhere. Savi 20L can in desert dunes',
+    caption: 'Built for Vijayapura’s 42°C summers.',
+  },
+  {
+    image: BRAND_IMAGES.homeStory,
+    alt: 'Safe for the whole family. A family sharing Savi water',
+    caption: 'From morning refills to family tables.',
+  },
+];
+
 export default function StoryChapters() {
   return (
     <section id="story" className="bg-white py-20 sm:py-28">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
-        <h2 className="display text-[clamp(2.6rem,7vw,6.5rem)] max-w-[20ch]">
-          Twenty years of pouring pure water{' '}
-          <span className="text-[#b5b5b5]">for one city.</span>
-        </h2>
-        <p className="mt-10 max-w-[55ch] text-base leading-relaxed text-[#52525B]">
-          Since 2004, Savidhare Minerals has bottled mineral-balanced water at
-          Solapur Road and delivered it across Vijayapura — same day, every day.
-        </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div className="lg:col-span-3">
+            <p className="text-sm leading-relaxed text-[#737373] max-w-[28ch]">
+              Two decades of pouring pure water for one city.
+            </p>
+          </div>
+          <h2 className="lg:col-span-9 display text-[clamp(2.6rem,7vw,6.5rem)]">
+            Twenty years of pouring pure water{' '}
+            <span className="text-[#b5b5b5]">for one city.</span>
+          </h2>
+        </div>
+
+        <div className="mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {MOMENTS.map((moment) => (
+            <figure key={moment.caption}>
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#f4f3ef]">
+                <SafeImage
+                  src={moment.image}
+                  alt={moment.alt}
+                  sizes="(max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-4 text-xs leading-relaxed text-[#737373]">
+                {moment.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );
