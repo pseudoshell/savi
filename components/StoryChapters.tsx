@@ -35,10 +35,10 @@ export default function StoryChapters() {
           </h2>
         </div>
 
-        <div className="mt-16 sm:mt-24 grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div className="mt-16 sm:mt-24 grid grid-cols-2 lg:grid-cols-3 gap-1 sm:gap-2">
           {MOMENTS.map((moment) => (
             <figure key={moment.caption}>
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#f4f3ef]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f4f3ef]">
                 <SafeImage
                   src={moment.image}
                   alt={moment.alt}
