@@ -1,56 +1,74 @@
 'use client';
 
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <footer className="bg-[#0A0A0A] text-white">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="py-12 sm:py-16 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
-          <div>
-            <p className="text-xs font-medium text-white/45">
-              Savidhare Minerals · Est. 2004
-            </p>
-            <p className="mt-3 text-base sm:text-lg font-medium tracking-[-0.02em] text-white max-w-[34ch]">
-              Pure mineral water, bottled and dispatched daily in Vijayapura.
-            </p>
-          </div>
-          <p className="font-mono text-[11px] leading-relaxed text-white/45">
-            Chalukya Nagar, Solapur Road
-            <br />
-            Vijayapura, Karnataka 586101
-            <span className="mt-2 block tabular-nums">
-              07:00 – 20:30 · Mon – Sun
-            </span>
-          </p>
-        </div>
-
-        <div className="py-8 sm:py-10 border-t border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-          <p className="font-script text-[clamp(3.5rem,12vw,8rem)] leading-[0.9] select-none">
-            Savi
-          </p>
-          <p className="font-mono text-[11px] tracking-[0.06em] text-white/45 sm:pb-2">
-            VIJAYAPURA · KARNATAKA · SINCE 2004
-          </p>
-        </div>
-
-        <div className="py-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-white/50">
-          <p>© {new Date().getFullYear()} Savidhare Minerals · Savi Waters.</p>
-          <div className="flex items-center justify-between sm:justify-end gap-6">
-            <span className="font-mono tabular-nums">IS 14543 · FSSAI</span>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-white/70 hover:text-white transition-colors cursor-pointer"
+    <footer className="bg-[#0A0A0A] text-white overflow-hidden">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5">
+            <p className="label text-white/40">Savidhare Minerals · Est. 2004</p>
+            <h2 className="display text-[clamp(2rem,5vw,4rem)] mt-6 max-w-[20ch]">
+              Pure mineral water, bottled daily in Vijayapura.
+            </h2>
+            <a
+              href="#formats"
+              className="mt-8 h-11 px-5 inline-flex items-center gap-2 rounded-full bg-white text-[#0A0A0A] text-xs font-medium hover:bg-white/85 transition-colors"
             >
-              Back to top
-              <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
+              Browse catalog
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
           </div>
+
+          <div className="lg:col-span-4 lg:col-start-9 grid grid-cols-2 gap-8">
+            <div>
+              <p className="label text-white/40">Plant</p>
+              <address className="mt-4 not-italic text-xs leading-relaxed text-white/60">
+                Savidhare Minerals
+                <br />
+                Chalukya Nagar, Solapur Road
+                <br />
+                Opp. Government ITI College
+                <br />
+                Vijayapura, Karnataka 586101
+              </address>
+            </div>
+            <div>
+              <p className="label text-white/40">Dispatch</p>
+              <p className="mt-4 text-xs text-white/60 leading-relaxed">
+                Mon – Sun
+                <br />
+                <span className="font-mono">07:00 – 20:30</span>
+              </p>
+              <p className="mt-6 label text-white/40">Certification</p>
+              <p className="mt-3 label text-white/60">IS 14543 · FSSAI</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="pb-6 sm:pb-10 select-none">
+          <p className="font-medium tracking-[-0.075em] leading-[0.72] text-[clamp(5.5rem,26vw,26rem)] whitespace-nowrap">
+            SAVI
+          </p>
+        </div>
+
+        <div className="py-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="label text-white/40">
+            © {new Date().getFullYear()} Savidhare Minerals · Savi Waters
+          </p>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-2 label text-white/60 hover:text-white transition-colors cursor-pointer"
+          >
+            Back to top
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-white/20">
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+          </button>
         </div>
       </div>
     </footer>

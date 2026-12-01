@@ -9,11 +9,7 @@ import {
 } from '@/lib/savi-catalog';
 import SafeImage from './SafeImage';
 
-interface CollectionSectionProps {
-  onSelectProduct: (product: SaviProduct) => void;
-}
-
-const FILTER_TABS: { id: ProductCategory; label: string }[] = [
+const FILTERS: { id: ProductCategory; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'cans', label: '20L Can' },
   { id: 'bottles', label: 'Cases' },
@@ -22,97 +18,84 @@ const FILTER_TABS: { id: ProductCategory; label: string }[] = [
 
 export default function CollectionSection({
   onSelectProduct,
-}: CollectionSectionProps) {
-  const [activeFilter, setActiveFilter] = useState<ProductCategory>('all');
-
-  const visibleProducts =
-    activeFilter === 'all'
+}: {
+  onSelectProduct: (product: SaviProduct) => void;
+}) {
+  const [filter, setFilter] = useState<ProductCategory>('all');
+  const products =
+    filter === 'all'
       ? SAVI_PRODUCTS
-      : SAVI_PRODUCTS.filter((item) => item.category === activeFilter);
+      : SAVI_PRODUCTS.filter((product) => product.category === filter);
 
   return (
-    <section id="formats" className="py-16 sm:py-24 lg:py-36 bg-white text-[#0A0A0A]">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-12 lg:mb-16">
+    <section id="formats" className="bg-white py-20 sm:py-32">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
-            <p className="text-xs font-medium text-[#737373] mb-2.5">
-              Available Formats &amp; Pricing
-            </p>
-            <h2 className="font-medium text-2xl sm:text-5xl leading-[1.05] tracking-[-0.04em] text-[#0A0A0A]">
-              Product catalog.
+            <p className="label text-[#737373]">(03) — Available formats</p>
+            <h2 className="display text-[clamp(2.6rem,7vw,6.5rem)] mt-5">
+              Our <span className="text-[#b5b5b5]">formats.</span>
             </h2>
           </div>
-
-          <div
-            role="tablist"
-            aria-label="Filter water formats"
-            className="grid grid-cols-4 sm:inline-flex items-center gap-1 p-1 bg-[#F5F5F5] rounded-sm w-full sm:w-auto"
-          >
-            {FILTER_TABS.map((tab) => {
-              const isActive = activeFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  role="tab"
-                  type="button"
-                  aria-selected={isActive}
-                  onClick={() => setActiveFilter(tab.id)}
-                  className={`min-h-[44px] sm:min-h-[34px] px-2.5 sm:px-3.5 text-xs font-medium rounded-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    isActive
-                      ? 'bg-[#0A0A0A] text-white'
-                      : 'text-[#737373] hover:text-[#0A0A0A]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap gap-1 rounded-full border border-black/10 p-1 self-start">
+            {FILTERS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setFilter(item.id)}
+                className={`h-9 px-4 rounded-full label transition-colors ${
+                  filter === item.id
+                    ? 'bg-[#0A0A0A] text-white'
+                    : 'text-[#737373] hover:text-[#0A0A0A]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Clean 2x2 Product Catalog — Click Any Product for Specs & Pricing */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 sm:gap-y-14">
-          {visibleProducts.map((product) => (
-            <article key={product.id} className="group flex flex-col">
-              <button
-                type="button"
-                onClick={() => onSelectProduct(product)}
-                aria-label={`View details for ${product.name}`}
-                className="flex flex-col text-left w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
-              >
-                <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-[#C4C5C8] mb-3.5 sm:mb-4">
-                  <SafeImage
-                    src={product.image}
-                    alt={product.imageAlt}
-                    title={product.name}
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-
-                <div className="pt-3 border-t border-black/10 flex items-center justify-between gap-3 sm:gap-4 w-full">
-                  <div className="min-w-0">
-                    <h3 className="text-[15px] sm:text-base font-medium tracking-[-0.02em] text-[#0A0A0A] group-hover:opacity-65 transition-opacity truncate">
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          {products.map((product) => (
+            <button
+              key={product.id}
+              type="button"
+              onClick={() => onSelectProduct(product)}
+              className="group text-left rounded-[24px] border border-black/[0.06] bg-white overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#C4C5C8]">
+                <SafeImage
+                  src={product.image}
+                  alt={product.imageAlt}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1.5 label text-[#0A0A0A]">
+                  {product.categoryLabel}
+                </span>
+                <span className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white text-[#0A0A0A] transition-transform group-hover:rotate-45">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </div>
+              <div className="p-5 sm:p-7">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-medium tracking-[-0.03em]">
                       {product.name}
                     </h3>
-                    <p className="font-mono text-xs text-[#737373] tabular-nums mt-0.5 truncate">
+                    <p className="label text-[#9a9a9a] mt-2">
                       {product.volumeLabel} · {product.unitNote}
                     </p>
                   </div>
-
-                  <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-                    <span className="font-mono text-sm sm:text-base font-medium text-[#0A0A0A] tabular-nums">
-                      ₹{product.priceInr}
-                    </span>
-
-                    <span className="min-h-[38px] sm:min-h-[34px] px-3 inline-flex items-center gap-1 text-xs font-medium text-[#0A0A0A] bg-[#F5F5F5] group-hover:bg-[#0A0A0A] group-hover:text-white rounded-full transition-colors whitespace-nowrap shrink-0">
-                      <span>Details</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
-                  </div>
+                  <span className="text-xl font-medium tracking-[-0.04em] shrink-0">
+                    ₹{product.priceInr}
+                  </span>
                 </div>
-              </button>
-            </article>
+                <p className="mt-5 text-sm text-[#737373] line-clamp-2">
+                  {product.description}
+                </p>
+              </div>
+            </button>
           ))}
         </div>
       </div>

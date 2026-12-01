@@ -1,72 +1,64 @@
 'use client';
 
-import { useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { BRAND_IMAGES } from '@/lib/savi-catalog';
 import SafeImage from './SafeImage';
 
 export default function HeroSection() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
-
   return (
     <section
       id="top"
-      ref={sectionRef}
-      className="min-h-[calc(100svh-56px)] md:min-h-[calc(100dvh-56px)] bg-white text-[#0A0A0A] flex flex-col justify-between pt-10 sm:pt-14 lg:pt-16 pb-5 sm:pb-8"
+      className="relative min-h-[100svh] bg-[#0A0A0A] text-white overflow-hidden"
     >
-      {/* Top Swiss Editorial Lockup — Tuned for Single-Screen Mobile Framing */}
-      <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-8 lg:px-12 pb-6 sm:pb-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-end">
-          <div className="lg:col-span-8">
-            <h1 className="font-medium text-[#0A0A0A] text-[clamp(2.5rem,11vw,5.75rem)] leading-[0.94] tracking-[-0.045em] text-balance">
-              Pure water for Vijayapura.
-            </h1>
-          </div>
+      <div className="absolute inset-0">
+        <SafeImage
+          src={BRAND_IMAGES.hero}
+          alt="Savi Waters bottle lineup with a 20L dispenser can flanked by 1L, 500ml and 250ml bottles on white plinths"
+          sizes="100vw"
+          priority
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/50" />
+      </div>
 
-          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col lg:items-end justify-between gap-4 lg:pb-2">
-            <p className="text-[13px] sm:text-sm text-[#737373] lg:text-right leading-relaxed">
-              Savidhare Minerals · Since 2004
-              <br />
-              <span className="font-mono text-xs text-[#0A0A0A] tabular-nums">
-                7.4 pH · 85 mg/L TDS
-              </span>
-            </p>
-
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1600px] flex-col justify-end px-4 sm:px-8 lg:px-12 pb-12 sm:pb-16 pt-28">
+        <p className="label text-white/60 mb-5 sm:mb-7">
+          Savidhare Minerals · Packaged Drinking Water · Vijayapura
+        </p>
+        <h1 className="display text-[clamp(3.4rem,12vw,10rem)] max-w-[15ch]">
+          Pure water,
+          <br />
+          every day.
+        </h1>
+        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href="#formats"
-              className="w-full sm:w-auto min-h-[48px] sm:min-h-[44px] px-6 inline-flex items-center justify-center gap-2.5 text-sm sm:text-[13px] font-medium text-white bg-[#0A0A0A] hover:bg-[#262626] active:scale-[0.98] rounded-sm transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+              className="h-12 px-6 inline-flex items-center gap-2.5 rounded-full bg-white text-[#0A0A0A] text-sm font-medium hover:bg-white/85 active:scale-[0.97] transition-all"
             >
-              <span>Explore Catalog</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              Explore catalog
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
+            <p className="label text-white/60">7.4 pH · 85 mg/L TDS</p>
           </div>
+          <a
+            href="#story"
+            className="inline-flex items-center gap-2 label text-white/60 hover:text-white transition-colors"
+          >
+            Scroll to explore
+            <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
 
-      {/* Un-scrimmed Full-Width Monochrome Photograph — Bottle Framed Perfectly on Mobile Portrait */}
-      <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-8 lg:px-12 flex-1 flex flex-col">
-        <div className="relative flex-1 min-h-[300px] sm:min-h-[440px] lg:min-h-[520px] w-full overflow-hidden bg-[#141414]">
-          <motion.div
-            style={{ scale: mediaScale }}
-            className="absolute inset-0 will-change-transform"
-          >
-            <SafeImage
-              src={BRAND_IMAGES.hero}
-              alt="Savi Waters bottle lineup with a 20L dispenser can in the centre flanked by 1L, 500ml, and 250ml bottles on a light studio background"
-              title="SAVI"
-              priority
-              sizes="(max-width: 1400px) 100vw, 1400px"
-              className="object-cover object-center"
-            />
-          </motion.div>
-        </div>
+      <div className="absolute right-4 top-24 z-10 hidden rounded-[20px] border border-white/20 bg-black/25 p-5 sm:block lg:right-12 lg:w-[240px]">
+        <p className="label text-white/50">The Savi standard</p>
+        <p className="mt-4 text-3xl font-medium tracking-[-0.05em] text-white">
+          85 <span className="text-sm text-white/50">mg/L</span>
+        </p>
+        <p className="mt-1 text-xs text-white/60">
+          Crisp mineral balance, verified hourly.
+        </p>
       </div>
     </section>
   );

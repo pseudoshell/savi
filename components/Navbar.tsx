@@ -1,14 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -16,30 +15,36 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 h-14 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/90 backdrop-blur-xl shadow-[0_8px_30px_rgba(10,10,10,0.04)]'
-          : 'bg-white'
+          ? 'bg-white/95 backdrop-blur-md border-b border-black/10 text-[#0A0A0A]'
+          : 'bg-transparent text-white'
       }`}
     >
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 h-full grid grid-cols-2 items-center">
-        <div className="flex items-center justify-start">
-          <a
-            href="#top"
-            className="h-10 inline-flex items-center text-[#0A0A0A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
-          >
-            <span className="text-[15px] font-semibold tracking-[0.24em]">
-              SAVI
-            </span>
-          </a>
-        </div>
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+        <a
+          href="#top"
+          className="inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4"
+          aria-label="Savi Waters — back to top"
+        >
+          <span className="h-2 w-2 rounded-full bg-current" aria-hidden="true" />
+          <span className="text-sm font-semibold tracking-[0.22em]">SAVI</span>
+        </a>
 
-        <div className="flex items-center justify-end">
+        <div className="flex items-center gap-2">
+          <span className="hidden sm:inline label opacity-60 mr-3">
+            Vijayapura · Est. 2004
+          </span>
           <a
             href="#formats"
-            className="h-9 px-4 inline-flex items-center justify-center text-[12.5px] font-medium text-white bg-[#0A0A0A] hover:bg-[#262626] active:scale-[0.98] rounded-full transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+            className={`h-10 px-5 inline-flex items-center gap-2 rounded-full text-xs font-medium transition-all active:scale-[0.97] ${
+              scrolled
+                ? 'bg-[#0A0A0A] text-white hover:bg-[#333333]'
+                : 'bg-white text-[#0A0A0A] hover:bg-white/85'
+            }`}
           >
             View Catalog
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
         </div>
       </div>
