@@ -29,7 +29,7 @@ export default function StoryChapters() {
               Two decades of pouring pure water for one city.
             </p>
           </div>
-          <h2 className="lg:col-span-9 display text-[clamp(2.6rem,7vw,6.5rem)]">
+          <h2 className="lg:col-span-9 text-[clamp(2.4rem,5.5vw,5rem)] font-medium tracking-[-0.05em] leading-[1.08]">
             Twenty years of pouring pure water{' '}
             <span className="text-[#b5b5b5]">for one city.</span>
           </h2>
