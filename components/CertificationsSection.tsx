@@ -22,7 +22,7 @@ export default function CertificationsSection() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
-            <h2 className="display text-[clamp(2.6rem,7vw,6rem)] max-w-[14ch]">
+            <h2 className="text-2xl sm:text-4xl font-medium tracking-[-0.035em] max-w-[18ch] leading-[1.1]">
               Certified at
               <br />
               <span className="text-[#b5b5b5]">every step.</span>
