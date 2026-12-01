@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 export default function Footer() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -14,44 +14,28 @@ export default function Footer() {
             <h2 className="display text-[clamp(2rem,5vw,4rem)] mt-6 max-w-[20ch]">
               Pure mineral water, bottled daily in Vijayapura.
             </h2>
-            <a
-              href="#formats"
-              className="mt-8 h-11 px-5 inline-flex items-center gap-2 rounded-full bg-white text-[#0A0A0A] text-xs font-medium hover:bg-white/85 transition-colors"
-            >
-              Browse catalog
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
           </div>
-
-          <div className="lg:col-span-4 lg:col-start-9 grid grid-cols-2 gap-8">
-            <div>
-              <p className="label text-white/40">Plant</p>
-              <address className="mt-4 not-italic text-xs leading-relaxed text-white/60">
-                Savidhare Minerals
-                <br />
-                Chalukya Nagar, Solapur Road
-                <br />
-                Opp. Government ITI College
-                <br />
-                Vijayapura, Karnataka 586101
-              </address>
-            </div>
-            <div>
-              <p className="label text-white/40">Dispatch</p>
-              <p className="mt-4 text-xs text-white/60 leading-relaxed">
-                Mon – Sun
-                <br />
-                <span className="font-mono">07:00 – 20:30</span>
-              </p>
-              <p className="mt-6 label text-white/40">Certification</p>
-              <p className="mt-3 label text-white/60">IS 14543 · FSSAI</p>
-            </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <p className="label text-white/40">Bottling plant</p>
+            <address className="mt-5 not-italic text-xs leading-relaxed text-white/60">
+              Savidhare Minerals
+              <br />
+              Chalukya Nagar, Solapur Road
+              <br />
+              Opp. Government ITI College
+              <br />
+              Vijayapura, Karnataka 586101
+            </address>
+            <p className="mt-8 label text-white/40">Dispatch</p>
+            <p className="mt-3 label text-white/60">Mon – Sun · 07:00 – 20:30</p>
+            <p className="mt-8 label text-white/40">Certification</p>
+            <p className="mt-3 label text-white/60">IS 14543 · FSSAI</p>
           </div>
         </div>
 
-        <div className="pb-6 sm:pb-10 select-none">
-          <p className="font-medium tracking-[-0.075em] leading-[0.72] text-[clamp(5.5rem,26vw,26rem)] whitespace-nowrap">
-            SAVI
+        <div className="pb-8 sm:pb-12">
+          <p className="font-script text-white text-[clamp(4rem,14vw,12rem)] leading-[0.85] select-none">
+            Savi
           </p>
         </div>
 

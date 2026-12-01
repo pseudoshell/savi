@@ -9,7 +9,6 @@ import StoryChapters from './StoryChapters';
 import PuritySection from './PuritySection';
 import CertificationsSection from './CertificationsSection';
 import CollectionSection from './CollectionSection';
-import LocalServiceSection from './LocalServiceSection';
 import Footer from './Footer';
 import ProductQuickViewModal from './ProductQuickViewModal';
 
@@ -25,7 +24,6 @@ const TopSections = memo(function TopSections() {
   );
 });
 
-const MemoLocalService = memo(LocalServiceSection);
 const MemoFooter = memo(Footer);
 
 export default function SaviStorefront() {
@@ -43,7 +41,6 @@ export default function SaviStorefront() {
       <main>
         <TopSections />
         <CollectionSection onSelectProduct={handleSelectProduct} />
-        <MemoLocalService />
       </main>
       <MemoFooter />
       <ProductQuickViewModal product={selectedProduct} onClose={handleClose} />

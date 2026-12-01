@@ -3,8 +3,6 @@
 import { useState } from 'react';
 import { Beaker, Filter, ShieldCheck, Waves } from 'lucide-react';
 
-type PurityView = 'minerals' | 'process';
-
 const MINERALS = [
   { value: '7.4', unit: 'pH', label: 'Balanced neutral' },
   { value: '85', unit: 'mg/L', label: 'Mineral TDS' },
@@ -20,7 +18,7 @@ const PROCESS = [
 ];
 
 export default function PuritySection() {
-  const [view, setView] = useState<PurityView>('minerals');
+  const [view, setView] = useState<'minerals' | 'process'>('minerals');
 
   return (
     <section id="purity" className="bg-[#0A0A0A] text-white py-20 sm:py-32">
@@ -34,14 +32,16 @@ export default function PuritySection() {
               <span className="text-white/35">Tested every hour.</span>
             </h2>
           </div>
-          <div className="flex gap-1 rounded-full border border-white/15 p-1 self-start lg:self-auto">
+          <div className="flex gap-1 self-start lg:self-auto">
             {(['minerals', 'process'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setView(tab)}
                 className={`h-10 px-5 rounded-full label transition-colors ${
-                  view === tab ? 'bg-white text-[#0A0A0A]' : 'text-white/60 hover:text-white'
+                  view === tab
+                    ? 'bg-white text-[#0A0A0A]'
+                    : 'border border-white/20 text-white/60 hover:text-white'
                 }`}
               >
                 {tab}
@@ -50,16 +50,13 @@ export default function PuritySection() {
           </div>
         </div>
 
-        <div className="mt-14 sm:mt-20">
+        <div className="mt-14 sm:mt-20 border-t border-white/15 pt-8">
           {view === 'minerals' ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
               {MINERALS.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-lg border border-white/10 bg-white/[0.03] p-5 sm:p-7"
-                >
+                <div key={item.label}>
                   <p className="label text-white/40">{item.label}</p>
-                  <p className="mt-10 text-4xl sm:text-6xl font-medium tracking-[-0.06em] leading-none">
+                  <p className="mt-5 text-4xl sm:text-6xl font-medium tracking-[-0.06em] leading-none">
                     {item.value}
                     <span className="ml-2 text-sm text-white/40">{item.unit}</span>
                   </p>
@@ -67,14 +64,11 @@ export default function PuritySection() {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
               {PROCESS.map(({ title, detail, icon: Icon }) => (
-                <div
-                  key={title}
-                  className="rounded-lg border border-white/10 bg-white/[0.03] p-5 sm:p-7"
-                >
+                <div key={title}>
                   <Icon className="w-5 h-5 text-white/60 stroke-[1.5]" aria-hidden="true" />
-                  <h3 className="mt-12 text-lg font-medium tracking-[-0.02em]">{title}</h3>
+                  <h3 className="mt-8 text-lg font-medium tracking-[-0.02em]">{title}</h3>
                   <p className="mt-2 text-sm text-white/50 leading-relaxed">{detail}</p>
                 </div>
               ))}
@@ -82,7 +76,7 @@ export default function PuritySection() {
           )}
         </div>
 
-        <p className="label text-white/35 mt-8">
+        <p className="label text-white/35 mt-12">
           Calcium 18 mg/L · Magnesium 7 mg/L · FSSAI licensed · Solapur Road lab
         </p>
       </div>

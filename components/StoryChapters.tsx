@@ -3,15 +3,13 @@ import SafeImage from './SafeImage';
 
 const CHAPTERS = [
   {
-    number: '(01)',
     label: 'The Name',
     image: BRAND_IMAGES.pureStory,
     alt: 'Pure. On top. Savi bottle with water splashes against a blue backdrop',
-    caption: 'Savi means sweet in Kannada — water so light you taste purity, not minerals.',
+    caption: 'In Kannada, Savi means sweet — water so light you taste purity, not minerals.',
     shape: 'aspect-[4/5]',
   },
   {
-    number: '(02)',
     label: 'The Origin',
     image: BRAND_IMAGES.deccanStory,
     alt: 'Pure. Anywhere. Savi 20L can in sunlit desert dunes',
@@ -19,7 +17,6 @@ const CHAPTERS = [
     shape: 'aspect-[4/5]',
   },
   {
-    number: '(03)',
     label: 'The Freshness',
     image: BRAND_IMAGES.processStory,
     alt: 'Fresh water, right on your route. Savi billboard above a highway',
@@ -27,7 +24,6 @@ const CHAPTERS = [
     shape: 'aspect-[16/9]',
   },
   {
-    number: '(04)',
     label: 'The City',
     image: BRAND_IMAGES.homeStory,
     alt: 'Safe for the whole family. A family sharing Savi water at home',
@@ -42,7 +38,7 @@ export default function StoryChapters() {
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-3">
-            <p className="label text-[#737373]">(01) — Our story</p>
+            <p className="label text-[#737373]">Our story</p>
             <p className="mt-6 text-sm leading-relaxed text-[#737373] max-w-[30ch]">
               Two decades of pouring pure water for one city. Vijayapura.
             </p>
@@ -53,10 +49,10 @@ export default function StoryChapters() {
           </h2>
         </div>
 
-        <div className="mt-14 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <div className="mt-14 sm:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-12">
           {CHAPTERS.map((chapter, index) => (
             <figure
-              key={chapter.number}
+              key={chapter.label}
               className={
                 index === 0
                   ? 'lg:col-span-7 lg:row-span-2'
@@ -76,13 +72,12 @@ export default function StoryChapters() {
                   sizes="(max-width: 1024px) 100vw, 55vw"
                   className="object-cover"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 label text-[#0A0A0A]">
-                  {chapter.number} {chapter.label}
-                </span>
               </div>
-              <figcaption className="mt-4 flex items-start justify-between gap-6">
-                <p className="text-sm text-[#52525B] max-w-[46ch]">{chapter.caption}</p>
-                <span className="label text-[#a3a3a3] shrink-0">{chapter.number}</span>
+              <figcaption className="mt-5">
+                <p className="label text-[#a3a3a3]">{chapter.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#52525B] max-w-[48ch]">
+                  {chapter.caption}
+                </p>
               </figcaption>
             </figure>
           ))}
