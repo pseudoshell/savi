@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import {
   SAVI_PRODUCTS,
   type ProductCategory,
@@ -31,18 +30,16 @@ export default function CollectionSection({
     <section id="formats" className="bg-white py-24 sm:py-36">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div>
-            <h2 className="display text-[clamp(2.6rem,7vw,6.5rem)]">
-              Our <span className="text-[#b5b5b5]">formats.</span>
-            </h2>
-          </div>
+          <h2 className="text-[clamp(2.4rem,5.5vw,5rem)] font-medium tracking-[-0.05em] leading-[1.08]">
+            Our <span className="text-[#b5b5b5]">formats.</span>
+          </h2>
           <div className="flex flex-wrap gap-1 self-start">
             {FILTERS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setFilter(item.id)}
-                className={`h-9 px-4 rounded-full label transition-colors ${
+                className={`h-9 px-4 rounded-full text-[10px] font-medium tracking-[0.14em] uppercase transition-colors ${
                   filter === item.id
                     ? 'bg-[#0A0A0A] text-white'
                     : 'border border-black/10 text-[#737373] hover:text-[#0A0A0A]'
@@ -54,7 +51,7 @@ export default function CollectionSection({
           </div>
         </div>
 
-        <div className="mt-16 sm:mt-24 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20 border-t border-black/10 pt-10">
+        <div className="mt-16 sm:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-1 sm:gap-2 border-t border-black/10 pt-8">
           {products.map((product) => (
             <button
               key={product.id}
@@ -62,34 +59,23 @@ export default function CollectionSection({
               onClick={() => onSelectProduct(product)}
               className="group text-left focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-lg bg-[#C4C5C8]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#C4C5C8]">
                 <SafeImage
                   src={product.image}
                   alt={product.imageAlt}
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="mt-6 flex items-start justify-between gap-5">
+              <div className="mt-4 flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-lg sm:text-xl font-medium tracking-[-0.03em]">
-                    {product.name}
-                  </h3>
-                  <p className="label text-[#9a9a9a] mt-2">
-                    {product.volumeLabel} · {product.unitNote}
+                  <h3 className="text-sm font-medium leading-snug">{product.name}</h3>
+                  <p className="text-[11px] text-[#9a9a9a] mt-1.5">
+                    {product.volumeLabel}
                   </p>
                 </div>
-                <span className="text-xl font-medium tracking-[-0.04em] shrink-0">
-                  ₹{product.priceInr}
-                </span>
+                <span className="text-sm font-medium shrink-0">₹{product.priceInr}</span>
               </div>
-              <p className="mt-4 text-sm text-[#737373] max-w-[52ch]">
-                {product.description}
-              </p>
-              <p className="label text-[#0A0A0A] mt-5 inline-flex items-center gap-1.5">
-                View details
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-              </p>
             </button>
           ))}
         </div>
