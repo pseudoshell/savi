@@ -16,29 +16,29 @@ const MINERALS = [
 
 export default function PuritySection() {
   return (
-    <section id="purity" className="bg-white py-16 sm:py-24">
+    <section id="purity" className="bg-[#0A0A0A] text-white py-16 sm:py-24">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         <h2 className="text-2xl sm:text-4xl font-medium tracking-[-0.035em] max-w-[20ch]">
           Seven stages. Tested every hour.
         </h2>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-black/10 pt-8">
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-white/15 pt-8">
           {PROCESS.map(({ title, detail, icon: Icon }) => (
             <div key={title}>
-              <Icon className="w-5 h-5 stroke-[1.5] text-[#0A0A0A]" aria-hidden="true" />
+              <Icon className="w-5 h-5 stroke-[1.5] text-white" aria-hidden="true" />
               <h3 className="mt-6 text-sm font-medium">{title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#737373]">{detail}</p>
+              <p className="mt-2 text-xs leading-relaxed text-white/50">{detail}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 border-t border-black/10 pt-8">
+        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 border-t border-white/15 pt-8">
           {MINERALS.map((item) => (
             <div key={item.label}>
-              <p className="text-xs text-[#737373]">{item.label}</p>
+              <p className="text-xs text-white/50">{item.label}</p>
               <p className="mt-3 text-3xl sm:text-4xl font-medium tracking-[-0.05em] leading-none">
                 {item.value}
-                <span className="ml-2 text-xs text-[#9a9a9a]">{item.unit}</span>
+                <span className="ml-2 text-xs text-white/40">{item.unit}</span>
               </p>
             </div>
           ))}
