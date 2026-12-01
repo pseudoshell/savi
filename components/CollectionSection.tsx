@@ -27,22 +27,22 @@ export default function CollectionSection({
       : SAVI_PRODUCTS.filter((product) => product.category === filter);
 
   return (
-    <section id="formats" className="bg-white py-24 sm:py-36">
+    <section id="range" className="bg-white py-24 sm:py-36">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <h2 className="text-[clamp(2.4rem,5.5vw,5rem)] font-medium tracking-[-0.05em] leading-[1.08]">
-            Our <span className="text-[#b5b5b5]">formats.</span>
+            Our <span className="text-[#b5b5b5]">range.</span>
           </h2>
-          <div className="flex flex-wrap gap-1 self-start">
+          <div className="inline-flex items-center gap-1 self-start rounded-full bg-[#F2F2F2] p-1">
             {FILTERS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setFilter(item.id)}
-                className={`h-9 px-4 rounded-full text-[10px] font-medium tracking-[0.14em] uppercase transition-colors ${
+                className={`h-9 px-5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                   filter === item.id
                     ? 'bg-[#0A0A0A] text-white'
-                    : 'border border-black/10 text-[#737373] hover:text-[#0A0A0A]'
+                    : 'text-[#737373] hover:text-[#0A0A0A]'
                 }`}
               >
                 {item.label}

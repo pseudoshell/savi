@@ -33,7 +33,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#formats"
+            href="#range"
             className={`h-10 px-5 inline-flex items-center gap-2 rounded-full text-xs font-medium transition-all active:scale-[0.97] ${
               scrolled
                 ? 'bg-[#0A0A0A] text-white hover:bg-[#333333]'

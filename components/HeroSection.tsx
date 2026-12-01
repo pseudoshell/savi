@@ -29,7 +29,7 @@ export default function HeroSection() {
         </h1>
         <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-6">
           <a
-            href="#formats"
+            href="#range"
             className="h-12 px-6 inline-flex items-center gap-2.5 rounded-full bg-white text-[#0A0A0A] text-sm font-medium hover:bg-white/85 active:scale-[0.97] transition-all"
           >
             Explore catalog
