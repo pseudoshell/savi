@@ -35,7 +35,7 @@ export default function LocalServiceSection() {
             {CHANNELS.map(({ icon: Icon, title, rate, detail }) => (
               <div
                 key={title}
-                className="rounded-[22px] border border-black/[0.06] bg-white p-5 sm:p-7"
+                className="rounded-lg border border-black/[0.06] bg-white p-5 sm:p-7"
               >
                 <div className="flex items-start justify-between gap-3">
                   <Icon className="w-5 h-5 text-[#0A0A0A] stroke-[1.5]" aria-hidden="true" />
@@ -52,7 +52,7 @@ export default function LocalServiceSection() {
           {VIJAYAPURA_LOCALITIES.map((area, index) => (
             <div
               key={area.name}
-              className="rounded-[22px] border border-black/[0.06] bg-white p-5"
+              className="rounded-lg border border-black/[0.06] bg-white p-5"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="label text-[#a3a3a3]">

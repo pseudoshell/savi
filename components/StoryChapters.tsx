@@ -68,7 +68,7 @@ export default function StoryChapters() {
               }
             >
               <div
-                className={`relative ${chapter.shape} w-full overflow-hidden rounded-[24px] bg-[#f4f3ef]`}
+                className={`relative ${chapter.shape} w-full overflow-hidden rounded-lg bg-[#f4f3ef]`}
               >
                 <SafeImage
                   src={chapter.image}

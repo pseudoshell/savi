@@ -37,7 +37,7 @@ export default function ProductQuickViewModal({
     >
       <div onClick={onClose} className="modal-overlay absolute inset-0 bg-black/70" />
 
-      <div className="modal-sheet relative z-10 w-full max-w-5xl max-h-[92dvh] flex flex-col md:grid md:grid-cols-12 overflow-hidden rounded-t-[28px] sm:rounded-[28px] bg-white shadow-2xl">
+      <div className="modal-sheet relative z-10 w-full max-w-5xl max-h-[92dvh] flex flex-col md:grid md:grid-cols-12 overflow-hidden rounded-t-lg sm:rounded-lg bg-white shadow-2xl">
         <button
           type="button"
           onClick={onClose}

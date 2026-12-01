@@ -56,7 +56,7 @@ export default function PuritySection() {
               {MINERALS.map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-[22px] border border-white/10 bg-white/[0.03] p-5 sm:p-7"
+                  className="rounded-lg border border-white/10 bg-white/[0.03] p-5 sm:p-7"
                 >
                   <p className="label text-white/40">{item.label}</p>
                   <p className="mt-10 text-4xl sm:text-6xl font-medium tracking-[-0.06em] leading-none">
@@ -71,7 +71,7 @@ export default function PuritySection() {
               {PROCESS.map(({ title, detail, icon: Icon }) => (
                 <div
                   key={title}
-                  className="rounded-[22px] border border-white/10 bg-white/[0.03] p-5 sm:p-7"
+                  className="rounded-lg border border-white/10 bg-white/[0.03] p-5 sm:p-7"
                 >
                   <Icon className="w-5 h-5 text-white/60 stroke-[1.5]" aria-hidden="true" />
                   <h3 className="mt-12 text-lg font-medium tracking-[-0.02em]">{title}</h3>

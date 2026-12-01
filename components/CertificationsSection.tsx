@@ -36,7 +36,7 @@ export default function CertificationsSection() {
           {CERTIFICATIONS.map(({ icon: Icon, title, caption }) => (
             <div
               key={title}
-              className="rounded-[22px] border border-black/[0.06] bg-white p-5 sm:p-7"
+              className="rounded-lg border border-black/[0.06] bg-white p-5 sm:p-7"
             >
               <Icon className="w-5 h-5 text-[#0A0A0A] stroke-[1.5]" aria-hidden="true" />
               <h3 className="mt-10 text-base sm:text-lg font-medium tracking-[-0.02em]">

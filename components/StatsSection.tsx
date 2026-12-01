@@ -19,7 +19,7 @@ export default function StatsSection() {
           {STATS.map(({ value, label, note, icon: Icon }) => (
             <div
               key={label}
-              className="rounded-[22px] border border-black/[0.06] bg-white p-5 sm:p-7"
+              className="rounded-lg border border-black/[0.06] bg-white p-5 sm:p-7"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="label text-[#9a9a9a]">{label}</span>

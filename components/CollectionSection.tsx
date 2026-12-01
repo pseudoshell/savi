@@ -61,7 +61,7 @@ export default function CollectionSection({
               key={product.id}
               type="button"
               onClick={() => onSelectProduct(product)}
-              className="group text-left rounded-[24px] border border-black/[0.06] bg-white overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="group text-left rounded-lg border border-black/[0.06] bg-white overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#C4C5C8]">
                 <SafeImage
