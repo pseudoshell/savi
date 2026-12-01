@@ -7,18 +7,15 @@ const FACTS = [
 
 export default function StatsSection() {
   return (
-    <section className="bg-white py-16 sm:py-24 border-t border-black/[0.08]">
+    <section className="bg-white border-t border-black/[0.08]">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
-        <p className="display text-[clamp(2rem,5vw,4.5rem)] max-w-[24ch]">
-          Two decades of getting water right.
-        </p>
-        <div className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-black/10 pt-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-black/10">
           {FACTS.map((fact) => (
-            <div key={fact.label}>
-              <p className="text-4xl sm:text-6xl font-medium tracking-[-0.06em] leading-none">
+            <div key={fact.label} className="py-8 sm:py-10 lg:px-8 lg:first:pl-0">
+              <p className="text-4xl sm:text-5xl font-medium tracking-[-0.06em] leading-none">
                 {fact.value}
               </p>
-              <p className="label text-[#737373] mt-4">{fact.label}</p>
+              <p className="text-xs text-[#737373] mt-3">{fact.label}</p>
             </div>
           ))}
         </div>
