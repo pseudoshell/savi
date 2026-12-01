@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useCallback, useEffect, useState } from 'react';
+import { memo, useCallback, useState } from 'react';
 import type { SaviProduct } from '@/lib/savi-catalog';
 import Navbar from './Navbar';
 import HeroSection from './HeroSection';
@@ -36,30 +36,6 @@ export default function SaviStorefront() {
 
   const handleClose = useCallback(() => {
     setSelectedProduct(null);
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    // Prevent the browser from restoring a previous scroll position on load.
-    const previousRestoration = window.history.scrollRestoration;
-    window.history.scrollRestoration = 'manual';
-
-    const goToTop = () => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    };
-
-    goToTop();
-    const frame = requestAnimationFrame(goToTop);
-    window.addEventListener('load', goToTop);
-    window.addEventListener('pageshow', goToTop);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('load', goToTop);
-      window.removeEventListener('pageshow', goToTop);
-      window.history.scrollRestoration = previousRestoration;
-    };
   }, []);
 
   return (

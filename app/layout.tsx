@@ -54,6 +54,12 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen bg-white text-[#0A0A0A] font-sans"
       >
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if ('scrollRestoration' in history) history.scrollRestoration='manual';window.scrollTo(0,0);",
+          }}
+        />
         {children}
       </body>
     </html>
