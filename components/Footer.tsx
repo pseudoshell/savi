@@ -7,8 +7,8 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#0A0A0A] text-white">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="py-14 sm:py-20 flex flex-col lg:flex-row lg:items-start justify-between gap-12">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="py-20 sm:py-28 flex flex-col lg:flex-row lg:items-start justify-between gap-12">
           <div>
             <p className="text-sm font-semibold tracking-[0.24em]">SAVI</p>
             <h2 className="mt-8 text-2xl sm:text-4xl font-medium tracking-[-0.035em] max-w-[20ch]">

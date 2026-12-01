@@ -16,13 +16,13 @@ const MINERALS = [
 
 export default function PuritySection() {
   return (
-    <section id="purity" className="bg-[#0A0A0A] text-white py-16 sm:py-24">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
+    <section id="purity" className="bg-[#0A0A0A] text-white py-24 sm:py-36">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         <h2 className="text-2xl sm:text-4xl font-medium tracking-[-0.035em] max-w-[20ch]">
           Seven stages. Tested every hour.
         </h2>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-white/15 pt-8">
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-white/15 pt-10">
           {PROCESS.map(({ title, detail, icon: Icon }) => (
             <div key={title}>
               <Icon className="w-5 h-5 stroke-[1.5] text-white" aria-hidden="true" />
@@ -32,7 +32,7 @@ export default function PuritySection() {
           ))}
         </div>
 
-        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 border-t border-white/15 pt-8">
+        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 border-t border-white/15 pt-10">
           {MINERALS.map((item) => (
             <div key={item.label}>
               <p className="text-xs text-white/50">{item.label}</p>

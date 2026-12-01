@@ -21,8 +21,8 @@ const MOMENTS = [
 
 export default function StoryChapters() {
   return (
-    <section id="story" className="bg-white py-20 sm:py-28">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
+    <section id="story" className="bg-white py-24 sm:py-36">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-3">
             <p className="text-sm leading-relaxed text-[#737373] max-w-[28ch]">
@@ -35,7 +35,7 @@ export default function StoryChapters() {
           </h2>
         </div>
 
-        <div className="mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div className="mt-16 sm:mt-24 grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {MOMENTS.map((moment) => (
             <figure key={moment.caption}>
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#f4f3ef]">

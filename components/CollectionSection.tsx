@@ -28,8 +28,8 @@ export default function CollectionSection({
       : SAVI_PRODUCTS.filter((product) => product.category === filter);
 
   return (
-    <section id="formats" className="bg-white py-20 sm:py-32">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
+    <section id="formats" className="bg-white py-24 sm:py-36">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
             <h2 className="display text-[clamp(2.6rem,7vw,6.5rem)]">
@@ -54,7 +54,7 @@ export default function CollectionSection({
           </div>
         </div>
 
-        <div className="mt-14 sm:mt-20 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 border-t border-black/10 pt-10">
+        <div className="mt-16 sm:mt-24 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20 border-t border-black/10 pt-10">
           {products.map((product) => (
             <button
               key={product.id}

@@ -21,7 +21,7 @@ export default function Navbar() {
           : 'bg-transparent text-white'
       }`}
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
         <a
           href="#top"
           className="inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4"

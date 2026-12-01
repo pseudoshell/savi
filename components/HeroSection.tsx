@@ -21,7 +21,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/50" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1600px] flex-col justify-end px-4 sm:px-8 lg:px-12 pb-12 sm:pb-16 pt-28">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-4 sm:px-8 lg:px-12 pb-12 sm:pb-16 pt-28">
         <h1 className="display text-[clamp(3.4rem,12vw,10rem)] max-w-[15ch]">
           Pure water,
           <br />

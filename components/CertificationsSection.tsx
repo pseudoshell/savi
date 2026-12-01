@@ -18,8 +18,8 @@ const ITEMS = [
 
 export default function CertificationsSection() {
   return (
-    <section className="bg-white py-16 sm:py-24 border-t border-black/[0.08]">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
+    <section className="bg-white py-24 sm:py-36 border-t border-black/[0.08]">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
             <h2 className="display text-[clamp(2.6rem,7vw,6rem)] max-w-[14ch]">
@@ -30,7 +30,7 @@ export default function CertificationsSection() {
           </div>
         </div>
 
-        <div className="mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 border-t border-black/10 pt-10">
+        <div className="mt-16 sm:mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 border-t border-black/10 pt-10">
           {ITEMS.map(({ icon: Icon, title, caption }) => (
             <div key={title}>
               <Icon className="w-5 h-5 text-[#0A0A0A] stroke-[1.5]" aria-hidden="true" />
