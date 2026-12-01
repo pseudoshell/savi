@@ -9,6 +9,7 @@ import StoryChapters from './StoryChapters';
 import PuritySection from './PuritySection';
 import CertificationsSection from './CertificationsSection';
 import CollectionSection from './CollectionSection';
+import ClosingSection from './ClosingSection';
 import Footer from './Footer';
 import ProductQuickViewModal from './ProductQuickViewModal';
 
@@ -41,6 +42,7 @@ export default function SaviStorefront() {
       <main>
         <TopSections />
         <CollectionSection onSelectProduct={handleSelectProduct} />
+        <ClosingSection />
       </main>
       <MemoFooter />
       <ProductQuickViewModal product={selectedProduct} onClose={handleClose} />
