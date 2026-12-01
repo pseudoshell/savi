@@ -32,8 +32,7 @@ export default function CollectionSection({
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
-            <p className="label text-[#737373]">Available formats</p>
-            <h2 className="display text-[clamp(2.6rem,7vw,6.5rem)] mt-5">
+            <h2 className="display text-[clamp(2.6rem,7vw,6.5rem)]">
               Our <span className="text-[#b5b5b5]">formats.</span>
             </h2>
           </div>

@@ -32,9 +32,6 @@ export default function Navbar() {
         </a>
 
         <div className="flex items-center gap-2">
-          <span className="hidden sm:inline label opacity-60 mr-3">
-            Vijayapura · Est. 2004
-          </span>
           <a
             href="#formats"
             className={`h-10 px-5 inline-flex items-center gap-2 rounded-full text-xs font-medium transition-all active:scale-[0.97] ${

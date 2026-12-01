@@ -25,8 +25,7 @@ export default function PuritySection() {
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
-            <p className="label text-white/45">Hourly lab verification · IS 14543</p>
-            <h2 className="display text-[clamp(2.6rem,7vw,6.5rem)] mt-5 max-w-[14ch]">
+            <h2 className="display text-[clamp(2.6rem,7vw,6.5rem)] max-w-[14ch]">
               Seven stages.
               <br />
               <span className="text-white/35">Tested every hour.</span>
@@ -76,9 +75,6 @@ export default function PuritySection() {
           )}
         </div>
 
-        <p className="label text-white/35 mt-12">
-          Calcium 18 mg/L · Magnesium 7 mg/L · FSSAI licensed · Solapur Road lab
-        </p>
       </div>
     </section>
   );

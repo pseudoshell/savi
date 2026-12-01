@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { BRAND_IMAGES } from '@/lib/savi-catalog';
 import SafeImage from './SafeImage';
 
@@ -22,32 +22,20 @@ export default function HeroSection() {
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1600px] flex-col justify-end px-4 sm:px-8 lg:px-12 pb-12 sm:pb-16 pt-28">
-        <p className="label text-white/60 mb-5 sm:mb-7">
-          Savidhare Minerals · Packaged Drinking Water · Vijayapura
-        </p>
         <h1 className="display text-[clamp(3.4rem,12vw,10rem)] max-w-[15ch]">
           Pure water,
           <br />
           every day.
         </h1>
-        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="#formats"
-              className="h-12 px-6 inline-flex items-center gap-2.5 rounded-full bg-white text-[#0A0A0A] text-sm font-medium hover:bg-white/85 active:scale-[0.97] transition-all"
-            >
-              Explore catalog
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-            <p className="label text-white/60">7.4 pH · 85 mg/L TDS</p>
-          </div>
+        <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-6">
           <a
-            href="#story"
-            className="inline-flex items-center gap-2 label text-white/60 hover:text-white transition-colors"
+            href="#formats"
+            className="h-12 px-6 inline-flex items-center gap-2.5 rounded-full bg-white text-[#0A0A0A] text-sm font-medium hover:bg-white/85 active:scale-[0.97] transition-all"
           >
-            Scroll to explore
-            <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+            Explore catalog
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
+          <p className="label text-white/60">7.4 pH · 85 mg/L TDS</p>
         </div>
       </div>
     </section>

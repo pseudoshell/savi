@@ -22,14 +22,12 @@ export default function CertificationsSection() {
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
-            <p className="label text-[#737373]">Quality &amp; compliance</p>
-            <h2 className="display text-[clamp(2.6rem,7vw,6rem)] mt-5 max-w-[14ch]">
+            <h2 className="display text-[clamp(2.6rem,7vw,6rem)] max-w-[14ch]">
               Certified at
               <br />
               <span className="text-[#b5b5b5]">every step.</span>
             </h2>
           </div>
-          <p className="label text-[#9a9a9a]">IS 14543 · FSSAI · Solapur Road lab</p>
         </div>
 
         <div className="mt-14 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 border-t border-black/10 pt-10">

@@ -9,8 +9,7 @@ export default function StatsSection() {
   return (
     <section className="bg-[#f4f3ef] py-16 sm:py-24">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
-        <p className="label text-[#737373]">Built on method. Powered by purity.</p>
-        <p className="display text-[clamp(2rem,5vw,4.5rem)] mt-6 max-w-[24ch]">
+        <p className="display text-[clamp(2rem,5vw,4.5rem)] max-w-[24ch]">
           Two decades of getting water right.
         </p>
         <div className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-black/10 pt-8">
