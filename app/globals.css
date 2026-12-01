@@ -46,3 +46,30 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Lightweight modal transitions — compositor-only, no JS frame loop. */
+@keyframes savi-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes savi-sheet-in {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.modal-overlay {
+  animation: savi-overlay-in 150ms ease-out both;
+}
+
+.modal-sheet {
+  animation: savi-sheet-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-sheet {
+    animation: none;
+  }
+}

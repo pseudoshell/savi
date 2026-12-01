@@ -23,7 +23,7 @@ export interface SaviProduct {
 }
 
 export const BRAND_IMAGES = {
-  hero: '/assets/ads/heroimg.jpg',
+  hero: '/assets/ads/heroimg.jpg?v=2',
   pureStory: '/assets/ads/puresavi.jpg',
   deccanStory: '/assets/ads/decansavi.jpg',
   processStory: '/assets/ads/processsavi.jpg',

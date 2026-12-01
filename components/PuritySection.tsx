@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Beaker, Filter, ShieldCheck, Waves } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 type PurityView = 'minerals' | 'process';
@@ -13,10 +14,26 @@ const MINERAL_NUMBERS = [
 ];
 
 const PROCESS_STEPS = [
-  { num: '01', title: 'Sand & Carbon', detail: 'Strips turbidity, silt, and odour.' },
-  { num: '02', title: 'Micron RO', detail: 'Removes excess Deccan groundwater hardness.' },
-  { num: '03', title: 'Mineral Touch', detail: 'Restores 18 mg/L calcium & 7 mg/L magnesium.' },
-  { num: '04', title: 'UV & Ozone Seal', detail: 'Sterilized and capped with zero hand contact.' },
+  {
+    title: 'Sand & Carbon',
+    detail: 'Strips turbidity, silt, and odour.',
+    icon: Filter,
+  },
+  {
+    title: 'Micron RO',
+    detail: 'Removes excess Deccan groundwater hardness.',
+    icon: Waves,
+  },
+  {
+    title: 'Mineral Touch',
+    detail: 'Restores 18 mg/L calcium & 7 mg/L magnesium.',
+    icon: Beaker,
+  },
+  {
+    title: 'UV & Ozone Seal',
+    detail: 'Sterilized and capped with zero hand contact.',
+    icon: ShieldCheck,
+  },
 ];
 
 export default function PuritySection() {
@@ -106,19 +123,20 @@ export default function PuritySection() {
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"
               >
-                {PROCESS_STEPS.map((step) => (
+                {PROCESS_STEPS.map(({ title, detail, icon: Icon }) => (
                   <div
-                    key={step.num}
+                    key={title}
                     className="pt-4 sm:pt-5 border-t border-white/15"
                   >
-                    <span className="font-mono text-xs text-white/45 tabular-nums block mb-2.5 sm:mb-4">
-                      {step.num}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-medium tracking-[-0.02em] text-white mb-1.5">
-                      {step.title}
+                    <Icon
+                      className="w-5 h-5 text-white/55 stroke-[1.5]"
+                      aria-hidden="true"
+                    />
+                    <h3 className="mt-6 text-base sm:text-lg font-medium tracking-[-0.02em] text-white mb-1.5">
+                      {title}
                     </h3>
                     <p className="text-sm text-white/60 leading-relaxed">
-                      {step.detail}
+                      {detail}
                     </p>
                   </div>
                 ))}

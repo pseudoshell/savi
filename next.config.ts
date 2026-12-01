@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     localPatterns: [
       { pathname: '/assets/ads/**', search: '' },
       { pathname: '/assets/ads/250mlsavi.jpg', search: '?v=2' },
+      { pathname: '/assets/ads/heroimg.jpg', search: '?v=2' },
     ],
   },
   output: 'standalone',
